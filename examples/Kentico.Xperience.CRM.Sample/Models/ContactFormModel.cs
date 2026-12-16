@@ -7,12 +7,14 @@ namespace Kentico.Xperience.CRM.Sample.Models;
 /// </summary>
 public sealed class ContactFormModel
 {
-    [MaxLength(200)]
+    // Salesforce accepts first names up to 40 characters and requires a last name of up to 80 characters.
+    [MaxLength(40)]
     public string? FirstName { get; set; }
 
 
-    [MaxLength(200)]
-    public string? LastName { get; set; }
+    [Required]
+    [MaxLength(80)]
+    public string LastName { get; set; } = string.Empty;
 
 
     [Required]
