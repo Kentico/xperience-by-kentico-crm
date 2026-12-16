@@ -1,12 +1,10 @@
 ﻿using System.Linq.Expressions;
 
 using CMS.ContactManagement;
-using CMS.Core;
-using CMS.DataEngine;
-using CMS.Globalization;
 
 using Kentico.Xperience.CRM.Common.Configuration;
 using Kentico.Xperience.CRM.Common.Converters;
+using Kentico.Xperience.CRM.Common.Mapping;
 using Kentico.Xperience.CRM.Dynamics.Converters;
 using Kentico.Xperience.CRM.Dynamics.Dataverse.Entities;
 using Kentico.Xperience.CRM.Dynamics.Helpers;
@@ -54,6 +52,10 @@ public class DynamicsContactMappingBuilder : ContactMappingBuilder<DynamicsConta
         return MapField(contactInfoMappingFunc, crmFieldName);
     }
 
+    private void MapCountryField<TCRMEntity>(Expression<Func<TCRMEntity, object>> expression)
+        where TCRMEntity : Entity =>
+        MapCountryField(new CRMFieldNameMapping(EntityHelper.GetLogicalNameFromExpression(expression)));
+
     public DynamicsContactMappingBuilder AddDefaultMappingForLead()
     {
         MapField<Lead>(c => c.ContactFirstName, l => l.FirstName);
@@ -63,10 +65,7 @@ public class DynamicsContactMappingBuilder : ContactMappingBuilder<DynamicsConta
         MapField<Lead>(c => c.ContactAddress1, l => l.Address1_Line1);
         MapField<Lead>(c => c.ContactCity, l => l.Address1_City);
         MapField<Lead>(c => c.ContactZIP, l => l.Address1_PostalCode);
-        MapField<Lead>(
-            c => c.ContactCountryID > 0
-                ? Service.Resolve<IInfoProvider<CountryInfo>>().Get(c.ContactCountryID)?.CountryDisplayName ?? string.Empty
-                : string.Empty, l => l.Address1_Country);
+        MapCountryField<Lead>(l => l.Address1_Country);
         MapField<Lead>(c => c.ContactJobTitle, l => l.JobTitle);
         MapField<Lead>(c => c.ContactMobilePhone, l => l.MobilePhone);
         MapField<Lead>(c => c.ContactBusinessPhone, l => l.Telephone1);
@@ -85,10 +84,7 @@ public class DynamicsContactMappingBuilder : ContactMappingBuilder<DynamicsConta
         MapField<Contact>(c => c.ContactAddress1, l => l.Address1_Line1);
         MapField<Contact>(c => c.ContactCity, l => l.Address1_City);
         MapField<Contact>(c => c.ContactZIP, l => l.Address1_PostalCode);
-        MapField<Contact>(
-            c => c.ContactCountryID > 0
-                ? Service.Resolve<IInfoProvider<CountryInfo>>().Get(c.ContactCountryID)?.CountryDisplayName ?? string.Empty
-                : string.Empty, l => l.Address1_Country);
+        MapCountryField<Contact>(l => l.Address1_Country);
         MapField<Contact>(c => c.ContactJobTitle, l => l.JobTitle);
         MapField<Contact>(c => c.ContactMobilePhone, l => l.MobilePhone);
         MapField<Contact>(c => c.ContactBusinessPhone, l => l.Telephone1);
@@ -141,6 +137,6 @@ public class DynamicsContactMappingBuilder : ContactMappingBuilder<DynamicsConta
         return this;
     }
 
-    public DynamicsContactMappingConfiguration Build() =>
-        new() { FieldsMapping = fieldMappings };
+    public DynamicsContactMappingConfiguration Build(IServiceProvider serviceProvider) =>
+        new() { FieldsMapping = BuildFieldMappings(serviceProvider) };
 }

@@ -86,7 +86,7 @@ public static class SalesforceServiceCollectionsExtensions
             mappingBuilder.AddDefaultMappingToKenticoContact();
         }
 
-        serviceCollection.TryAddSingleton(_ => mappingBuilder.Build());
+        serviceCollection.TryAddSingleton(serviceProvider => mappingBuilder.Build(serviceProvider));
 
         if (configuration is null)
         {
