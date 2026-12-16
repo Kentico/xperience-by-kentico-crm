@@ -3,6 +3,7 @@
 using CMS.Base;
 using CMS.ContactManagement;
 using CMS.Core;
+using CMS.DataEngine;
 
 using Kentico.Xperience.CRM.Common.Configuration;
 using Kentico.Xperience.CRM.Common.Enums;
@@ -65,7 +66,8 @@ public abstract class
                 {
                     contactsIntegrationService ??= serviceScope.ServiceProvider.GetRequiredService<TContactsService>();
 
-                    var contactInfo = ContactInfo.Provider.Get(syncItem.FailedSyncItemEntityID);
+                    var contactInfo = serviceScope.ServiceProvider.GetRequiredService<IInfoProvider<ContactInfo>>()
+                        .Get(syncItem.FailedSyncItemEntityID);
                     if (contactInfo is null)
                     {
                         syncItem.Delete();

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>7c090b2f-e617-4788-a234-2d7a5e11b80a</UserSecretsId>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DisableCodeAnalysis>True</DisableCodeAnalysis>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="kentico.xperience.admin" />
+    <PackageReference Include="kentico.xperience.webapp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kentico.Xperience.CRM.Dynamics\Kentico.Xperience.CRM.Dynamics.csproj" />
+    <ProjectReference Include="..\..\src\Kentico.Xperience.CRM.Salesforce\Kentico.Xperience.CRM.Salesforce.csproj" />
+  </ItemGroup>
+
+</Project>

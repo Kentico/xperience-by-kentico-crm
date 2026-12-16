@@ -1,6 +1,8 @@
 ﻿using System.Linq.Expressions;
 
 using CMS.ContactManagement;
+using CMS.Core;
+using CMS.DataEngine;
 using CMS.Globalization;
 
 using Kentico.Xperience.CRM.Common.Configuration;
@@ -67,7 +69,7 @@ public class SalesforceContactMappingBuilder : ContactMappingBuilder<SalesforceC
         MapLeadField(c => c.ContactZIP, l => l.PostalCode);
         MapLeadField(
             c => c.ContactCountryID > 0
-                ? CountryInfo.Provider.Get(c.ContactCountryID)?.CountryDisplayName ?? string.Empty
+                ? Service.Resolve<IInfoProvider<CountryInfo>>().Get(c.ContactCountryID)?.CountryDisplayName ?? string.Empty
                 : string.Empty, l => l.Country);
         MapLeadField(c => c.ContactMobilePhone, l => l.MobilePhone);
         MapLeadField(c => c.ContactBusinessPhone, l => l.Phone);
@@ -87,7 +89,7 @@ public class SalesforceContactMappingBuilder : ContactMappingBuilder<SalesforceC
         MapContactField(c => c.ContactZIP, l => l.MailingPostalCode);
         MapContactField(
             c => c.ContactCountryID > 0
-                ? CountryInfo.Provider.Get(c.ContactCountryID)?.CountryDisplayName ?? string.Empty
+                ? Service.Resolve<IInfoProvider<CountryInfo>>().Get(c.ContactCountryID)?.CountryDisplayName ?? string.Empty
                 : string.Empty, l => l.MailingCountry);
         MapContactField(c => c.ContactMobilePhone, l => l.MobilePhone);
         MapContactField(c => c.ContactBusinessPhone, l => l.Phone);

@@ -1,0 +1,44 @@
+@model ContactFormModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>CRM integration sample</title>
+</head>
+<body>
+    <h1>CRM integration sample</h1>
+    <p>
+        Submissions of this form are synchronized as leads to the CRMs enabled in the administration,
+        under <em>Configuration &gt; CRM integration</em>. The administration lists each synchronized submission.
+    </p>
+
+    @if (ViewData["Submitted"] is true)
+    {
+        <p id="submitted">Thank you, your message was submitted.</p>
+    }
+
+    <form id="contact-form" asp-action="Index" method="post">
+        <div asp-validation-summary="All"></div>
+
+        <p>
+            <label asp-for="FirstName">First name</label>
+            <input asp-for="FirstName" />
+        </p>
+        <p>
+            <label asp-for="LastName">Last name</label>
+            <input asp-for="LastName" />
+        </p>
+        <p>
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" />
+        </p>
+        <p>
+            <label asp-for="Message">Message</label>
+            <textarea asp-for="Message"></textarea>
+        </p>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

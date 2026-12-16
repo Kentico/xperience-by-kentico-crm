@@ -1,6 +1,8 @@
 ﻿using System.Linq.Expressions;
 
 using CMS.ContactManagement;
+using CMS.Core;
+using CMS.DataEngine;
 using CMS.Globalization;
 
 using Kentico.Xperience.CRM.Common.Configuration;
@@ -63,7 +65,7 @@ public class DynamicsContactMappingBuilder : ContactMappingBuilder<DynamicsConta
         MapField<Lead>(c => c.ContactZIP, l => l.Address1_PostalCode);
         MapField<Lead>(
             c => c.ContactCountryID > 0
-                ? CountryInfo.Provider.Get(c.ContactCountryID)?.CountryDisplayName ?? string.Empty
+                ? Service.Resolve<IInfoProvider<CountryInfo>>().Get(c.ContactCountryID)?.CountryDisplayName ?? string.Empty
                 : string.Empty, l => l.Address1_Country);
         MapField<Lead>(c => c.ContactJobTitle, l => l.JobTitle);
         MapField<Lead>(c => c.ContactMobilePhone, l => l.MobilePhone);
@@ -85,7 +87,7 @@ public class DynamicsContactMappingBuilder : ContactMappingBuilder<DynamicsConta
         MapField<Contact>(c => c.ContactZIP, l => l.Address1_PostalCode);
         MapField<Contact>(
             c => c.ContactCountryID > 0
-                ? CountryInfo.Provider.Get(c.ContactCountryID)?.CountryDisplayName ?? string.Empty
+                ? Service.Resolve<IInfoProvider<CountryInfo>>().Get(c.ContactCountryID)?.CountryDisplayName ?? string.Empty
                 : string.Empty, l => l.Address1_Country);
         MapField<Contact>(c => c.ContactJobTitle, l => l.JobTitle);
         MapField<Contact>(c => c.ContactMobilePhone, l => l.MobilePhone);

@@ -57,14 +57,14 @@
       }
     },
     {
-      "label": ".NET: watch (DancingGoat)",
+      "label": ".NET: watch (Sample)",
       "command": "dotnet",
       "type": "process",
       "args": [
         "watch",
         "run",
         "--project",
-        "${workspaceFolder}/examples/DancingGoat/DancingGoat.csproj"
+        "${workspaceFolder}/examples/Kentico.Xperience.CRM.Sample/Kentico.Xperience.CRM.Sample.csproj"
       ],
       "options": {
         "env": {
