@@ -1,4 +1,5 @@
 ﻿using CMS.ContactManagement;
+using CMS.Core;
 using CMS.DataEngine;
 using CMS.Globalization;
 
@@ -69,9 +70,13 @@ where TBuilder : ContactMappingBuilder<TBuilder>
         return (TBuilder)this;
     }
 
+    // Only a configuration built without the service provider keeps this placeholder, so it falls back to resolving the provider itself.
     private sealed class CountryNamePlaceholder : IContactFieldMapping
     {
+        private ContactCountryNameMapping? countryNameMapping;
+
         public object MapContactField(ContactInfo contactInfo) =>
-            throw new InvalidOperationException("The country mapping needs the application services. Register the mapping configuration through the CRM integration service collection extensions.");
+            (countryNameMapping ??= new ContactCountryNameMapping(Service.Resolve<IInfoProvider<CountryInfo>>()))
+                .MapContactField(contactInfo);
     }
 }

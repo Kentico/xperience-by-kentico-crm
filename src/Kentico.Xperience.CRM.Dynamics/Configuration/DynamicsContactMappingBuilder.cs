@@ -137,6 +137,7 @@ public class DynamicsContactMappingBuilder : ContactMappingBuilder<DynamicsConta
         return this;
     }
 
+    [Obsolete($"{nameof(DynamicsServiceCollectionExtensions.AddKenticoCRMDynamicsContactsIntegration)} builds and registers the configuration. Will be removed in a future major version.")]
     public DynamicsContactMappingConfiguration Build() =>
         new() { FieldsMapping = fieldMappings };
 
