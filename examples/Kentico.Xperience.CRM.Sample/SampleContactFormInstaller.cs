@@ -49,6 +49,9 @@ internal sealed class SampleContactFormInstaller : Module
             .TopN(1)
             .First();
 
+        // Creating the form and saving its fields and mapping commit together, so a failed start does not leave a form without fields.
+        using var scope = new CMSTransactionScope();
+
         var form = services.GetRequiredService<IBizFormManager>().Create(
             new CreateBizFormParameters("CRM sample contact form", workspace.WorkspaceName)
             {
@@ -75,6 +78,8 @@ internal sealed class SampleContactFormInstaller : Module
             </form>
             """;
         classProvider.Set(formClass);
+
+        scope.Commit();
     }
 
 
