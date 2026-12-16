@@ -25,31 +25,35 @@ public class SalesforceContactMappingBuilder : ContactMappingBuilder<SalesforceC
     public SalesforceContactMappingBuilder MapLeadField(string contactFieldName,
         Expression<Func<LeadSObject, object?>> expression)
     {
-        return AddFieldMapping(new ContactFieldToCRMMapping(new ContactFieldNameMapping(contactFieldName),
+        fieldMappings.Add(new ContactFieldToCRMMapping(new ContactFieldNameMapping(contactFieldName),
             new CRMFieldMappingFunction<LeadSObject>(expression)));
+        return this;
     }
 
     public SalesforceContactMappingBuilder MapLeadField(
         Func<ContactInfo, object> contactInfoMappingFunc,
         Expression<Func<LeadSObject, object?>> expression)
     {
-        return AddFieldMapping(new ContactFieldToCRMMapping(new ContactFieldMappingFunction(contactInfoMappingFunc),
+        fieldMappings.Add(new ContactFieldToCRMMapping(new ContactFieldMappingFunction(contactInfoMappingFunc),
             new CRMFieldMappingFunction<LeadSObject>(expression)));
+        return this;
     }
 
     public SalesforceContactMappingBuilder MapContactField(string contactFieldName,
         Expression<Func<ContactSObject, object?>> expression)
     {
-        return AddFieldMapping(new ContactFieldToCRMMapping(new ContactFieldNameMapping(contactFieldName),
+        fieldMappings.Add(new ContactFieldToCRMMapping(new ContactFieldNameMapping(contactFieldName),
             new CRMFieldMappingFunction<ContactSObject>(expression)));
+        return this;
     }
 
     public SalesforceContactMappingBuilder MapContactField(
         Func<ContactInfo, object> contactInfoMappingFunc,
         Expression<Func<ContactSObject, object?>> expression)
     {
-        return AddFieldMapping(new ContactFieldToCRMMapping(new ContactFieldMappingFunction(contactInfoMappingFunc),
+        fieldMappings.Add(new ContactFieldToCRMMapping(new ContactFieldMappingFunction(contactInfoMappingFunc),
             new CRMFieldMappingFunction<ContactSObject>(expression)));
+        return this;
     }
 
     public SalesforceContactMappingBuilder AddDefaultMappingForLead()

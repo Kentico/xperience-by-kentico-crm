@@ -137,6 +137,9 @@ public class DynamicsContactMappingBuilder : ContactMappingBuilder<DynamicsConta
         return this;
     }
 
-    public DynamicsContactMappingConfiguration Build(IServiceProvider serviceProvider) =>
+    public DynamicsContactMappingConfiguration Build() =>
+        new() { FieldsMapping = fieldMappings };
+
+    internal DynamicsContactMappingConfiguration Build(IServiceProvider serviceProvider) =>
         new() { FieldsMapping = BuildFieldMappings(serviceProvider) };
 }
