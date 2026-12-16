@@ -1,4 +1,7 @@
 ﻿using CMS.ContactManagement;
+using CMS.Core;
+using CMS.DataEngine;
+using CMS.Globalization;
 
 using Kentico.Xperience.CRM.Common.Mapping;
 using Kentico.Xperience.CRM.Common.Services;
@@ -12,6 +15,7 @@ where TBuilder : ContactMappingBuilder<TBuilder>
 {
     private readonly IServiceCollection serviceCollection;
     protected readonly List<ContactFieldToCRMMapping> fieldMappings = new();
+    private readonly CountryNamePlaceholder countryNamePlaceholder = new();
 
     protected ContactMappingBuilder(IServiceCollection serviceCollection)
     {
@@ -31,6 +35,29 @@ where TBuilder : ContactMappingBuilder<TBuilder>
     }
 
     /// <summary>
+    /// Maps the display name of the contact's country to a CRM field
+    /// </summary>
+    protected TBuilder MapCountryField(ICRMFieldMapping crmFieldMapping)
+    {
+        fieldMappings.Add(new ContactFieldToCRMMapping(countryNamePlaceholder, crmFieldMapping));
+        return (TBuilder)this;
+    }
+
+    /// <summary>
+    /// Creates the field mappings, with the country mappings resolved from the application services
+    /// </summary>
+    protected List<ContactFieldToCRMMapping> BuildFieldMappings(IServiceProvider serviceProvider)
+    {
+        var countryNameMapping = new ContactCountryNameMapping(serviceProvider.GetRequiredService<IInfoProvider<CountryInfo>>());
+
+        return fieldMappings
+            .Select(mapping => ReferenceEquals(mapping.ContactFieldMapping, countryNamePlaceholder)
+                ? new ContactFieldToCRMMapping(countryNameMapping, mapping.CRMFieldMapping)
+                : mapping)
+            .ToList();
+    }
+
+    /// <summary>
     /// Adds custom service for BizForm item validation before sending to CRM
     /// </summary>
     /// <typeparam name="TService"></typeparam>
@@ -41,5 +68,15 @@ where TBuilder : ContactMappingBuilder<TBuilder>
         serviceCollection.AddSingleton<IContactsIntegrationValidationService, TService>();
 
         return (TBuilder)this;
+    }
+
+    // Only a configuration built without the service provider keeps this placeholder, so it falls back to resolving the provider itself.
+    private sealed class CountryNamePlaceholder : IContactFieldMapping
+    {
+        private ContactCountryNameMapping? countryNameMapping;
+
+        public object MapContactField(ContactInfo contactInfo) =>
+            (countryNameMapping ??= new ContactCountryNameMapping(Service.Resolve<IInfoProvider<CountryInfo>>()))
+                .MapContactField(contactInfo);
     }
 }

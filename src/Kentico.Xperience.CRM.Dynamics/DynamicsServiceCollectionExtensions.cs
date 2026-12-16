@@ -81,7 +81,7 @@ public static class DynamicsServiceCollectionExtensions
         }
 
         serviceCollection.TryAddSingleton(
-            _ => mappingBuilder.Build());
+            serviceProvider => mappingBuilder.Build(serviceProvider));
 
         if (configuration is null)
         {

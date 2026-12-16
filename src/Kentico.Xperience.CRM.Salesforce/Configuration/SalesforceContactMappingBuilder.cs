@@ -1,7 +1,6 @@
 ﻿using System.Linq.Expressions;
 
 using CMS.ContactManagement;
-using CMS.Globalization;
 
 using Kentico.Xperience.CRM.Common.Configuration;
 using Kentico.Xperience.CRM.Common.Converters;
@@ -65,10 +64,7 @@ public class SalesforceContactMappingBuilder : ContactMappingBuilder<SalesforceC
         MapLeadField(c => c.ContactAddress1, l => l.Street);
         MapLeadField(c => c.ContactCity, l => l.City);
         MapLeadField(c => c.ContactZIP, l => l.PostalCode);
-        MapLeadField(
-            c => c.ContactCountryID > 0
-                ? CountryInfo.Provider.Get(c.ContactCountryID)?.CountryDisplayName ?? string.Empty
-                : string.Empty, l => l.Country);
+        MapCountryField(new CRMFieldMappingFunction<LeadSObject>(l => l.Country));
         MapLeadField(c => c.ContactMobilePhone, l => l.MobilePhone);
         MapLeadField(c => c.ContactBusinessPhone, l => l.Phone);
         MapLeadField(c => c.ContactCompanyName, l => l.Company);
@@ -85,10 +81,7 @@ public class SalesforceContactMappingBuilder : ContactMappingBuilder<SalesforceC
         MapContactField(c => c.ContactAddress1, l => l.MailingStreet);
         MapContactField(c => c.ContactCity, l => l.MailingCity);
         MapContactField(c => c.ContactZIP, l => l.MailingPostalCode);
-        MapContactField(
-            c => c.ContactCountryID > 0
-                ? CountryInfo.Provider.Get(c.ContactCountryID)?.CountryDisplayName ?? string.Empty
-                : string.Empty, l => l.MailingCountry);
+        MapCountryField(new CRMFieldMappingFunction<ContactSObject>(l => l.MailingCountry));
         MapContactField(c => c.ContactMobilePhone, l => l.MobilePhone);
         MapContactField(c => c.ContactBusinessPhone, l => l.Phone);
         MapContactField(c => c.ContactNotes, l => l.Description);
@@ -140,9 +133,9 @@ public class SalesforceContactMappingBuilder : ContactMappingBuilder<SalesforceC
         return this;
     }
 
-    internal SalesforceContactMappingConfiguration Build() =>
+    internal SalesforceContactMappingConfiguration Build(IServiceProvider serviceProvider) =>
         new()
         {
-            FieldsMapping = fieldMappings
+            FieldsMapping = BuildFieldMappings(serviceProvider)
         };
 }

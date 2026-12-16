@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Kentico.Xperience.CRM.Sample": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:32692",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
